@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hellyeah
+      POSTGRES_PASSWORD: hellyeah
+      POSTGRES_DB: hellyeah
+    ports:
+      - "5432:5432"
+    volumes:
+      - hellyeah_pg:/var/lib/postgresql/data
+
+volumes:
+  hellyeah_pg:

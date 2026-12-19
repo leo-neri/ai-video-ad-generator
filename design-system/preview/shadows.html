@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 24px; }
+  .row { display: flex; gap: 24px; }
+  .stack { display:flex; flex-direction: column; align-items:center; gap: 10px; }
+  .box { width: 120px; height: 64px; border-radius: var(--r-md); background: var(--ink-surface-1); display:flex; align-items:center; justify-content:center; color: var(--fg-bone); font-family: var(--font-body); font-weight: 600; font-size: 12px; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="stack"><div class="box" style="box-shadow: var(--shadow-glow-magenta);">CTA</div><div class="label">glow / magenta</div></div>
+    <div class="stack"><div class="box" style="box-shadow: var(--shadow-glow-lime);">LIVE</div>  <div class="label">glow / lime</div></div>
+    <div class="stack"><div class="box" style="box-shadow: var(--shadow-glow-cyan);">LINK</div>  <div class="label">glow / cyan</div></div>
+    <div class="stack"><div class="box" style="background: var(--magenta); color:#04060f; box-shadow: var(--shadow-press);">pressed</div><div class="label">press inset</div></div>
+  </div>
+</body>
+</html>

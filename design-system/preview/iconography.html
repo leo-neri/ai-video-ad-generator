@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { padding: 18px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px; align-items: center; }
+  .grid > div { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--fg-bone); }
+  .grid > div small { font-family: var(--font-mono); font-size: 9px; color: var(--fg-mist); letter-spacing: 0.04em; }
+  .grid svg { stroke-width: 1.75; width: 22px; height: 22px; }
+  .note { color: var(--fg-fog); font-size: 12px; margin-top: 14px; }
+  .note b { color: var(--fg-bone); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div><i data-lucide="zap"></i><small>zap</small></div>
+    <div><i data-lucide="film"></i><small>film</small></div>
+    <div><i data-lucide="wand-sparkles"></i><small>wand</small></div>
+    <div><i data-lucide="scissors"></i><small>scissors</small></div>
+    <div><i data-lucide="captions"></i><small>captions</small></div>
+    <div><i data-lucide="music-2"></i><small>music</small></div>
+    <div><i data-lucide="play"></i><small>play</small></div>
+    <div><i data-lucide="rocket"></i><small>rocket</small></div>
+    <div><i data-lucide="dollar-sign"></i><small>dollar</small></div>
+    <div><i data-lucide="trending-up"></i><small>trend</small></div>
+  </div>
+  <div class="note"><b>Lucide</b>, 1.75px stroke. Loaded via CDN. Inherits <code>currentColor</code>.</div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

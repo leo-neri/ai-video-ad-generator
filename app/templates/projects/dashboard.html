@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Briefs · Hell Yeah{% endblock %}
+{% block content %}
+<div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <h1 class="font-display text-4xl uppercase tracking-tight">Seus briefs</h1>
+    <p class="mt-2 text-[var(--fg-fog)]">Cada projeto é munição para o render.</p>
+  </div>
+  <a href="{{ url_for('projects.new_project') }}" class="inline-flex shrink-0 items-center justify-center rounded-[var(--r-md)] bg-[var(--magenta)] px-5 py-2.5 font-semibold text-[var(--ink-abyss)] hover:shadow-[var(--shadow-glow-magenta)] active:brightness-[0.92]">
+    Novo projeto
+  </a>
+</div>
+
+{% if projects|length == 0 %}
+  <div class="mt-16 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-12 text-center">
+    <h2 class="font-display text-3xl uppercase text-[var(--fg-bone)]">Nada aqui ainda</h2>
+    <p class="mx-auto mt-4 max-w-md text-[var(--fg-fog)]">Crie seu primeiro brief — nome, logo, brand book. Depois a gente queima crédito em render de verdade.</p>
+    <a href="{{ url_for('projects.new_project') }}" class="mt-8 inline-flex items-center justify-center rounded-[var(--r-md)] bg-[var(--lime)] px-8 py-3 font-semibold text-[var(--ink-abyss)] hover:shadow-[var(--shadow-glow-lime)] active:brightness-[0.92]">
+      Criar primeiro brief
+    </a>
+  </div>
+{% else %}
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {% for p in projects %}
+      <article class="rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-6 transition hover:border-[var(--magenta)]/60">
+        <div class="flex items-start gap-4">
+          {% if p.logo_path %}
+            <img src="{{ url_for('static', filename=p.logo_path) }}" alt="" class="h-14 w-14 rounded-[var(--r-md)] object-cover border border-[var(--line)]"/>
+          {% else %}
+            <div class="flex h-14 w-14 items-center justify-center rounded-[var(--r-md)] border border-[var(--line)] bg-[var(--ink-surface-2)] text-xs text-[var(--fg-mist)]">HY</div>
+          {% endif %}
+          <div class="min-w-0 flex-1">
+            <h2 class="truncate font-semibold text-lg text-[var(--fg-bone)]">{{ p.name }}</h2>
+            {% if p.description %}
+              <p class="mt-1 line-clamp-2 text-sm text-[var(--fg-mist)]">{{ p.description }}</p>
+            {% endif %}
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="{{ url_for('creative.create', project_id=p.id) }}" class="text-sm font-medium text-[var(--cyan)] hover:text-[var(--fg-bone)]">Novo render</a>
+          <span class="text-[var(--fg-stone)]">·</span>
+          <a href="{{ url_for('projects.edit_project', project_id=p.id) }}" class="text-sm text-[var(--fg-mist)] hover:text-[var(--fg-bone)]">Editar</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

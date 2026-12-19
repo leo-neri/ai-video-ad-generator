@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: var(--ink-surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 10px 12px 12px;
+    min-width: 112px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .swatch { height: 48px; border-radius: var(--r-sm); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+  .swatch span { font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+  .name   { color: var(--fg-bone); font-family: var(--font-body); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+  .hex    { color: var(--fg-mist); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip"><div class="swatch" style="background:var(--lime);    color:#04060f;"><span>SUCCESS</span></div><div class="name">success</div><div class="hex">→ lime</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--yellow);  color:#04060f;"><span>WARN</span></div>   <div class="name">warning</div><div class="hex">→ yellow</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--magenta); color:#04060f;"><span>DANGER</span></div> <div class="name">danger</div> <div class="hex">→ magenta</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--cyan);    color:#04060f;"><span>INFO</span></div>   <div class="name">info</div>    <div class="hex">→ cyan</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--violet);  color:#f4f1e6;"><span>PREMIUM</span></div><div class="name">premium</div><div class="hex">→ violet</div></div>
+</div>
+</body>
+</html>

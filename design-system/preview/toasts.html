@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .toast { background: var(--ink-surface-2); border: 1px solid var(--line); border-left: 3px solid; border-radius: var(--r-sm); padding: 10px 12px; }
+  .toast .t { font-family: var(--font-body); font-weight: 600; font-size: 13px; color: var(--fg-bone); margin-bottom: 2px; display:flex; align-items:center; gap:8px; }
+  .toast .m { font-family: var(--font-body); font-size: 12px; color: var(--fg-fog); }
+  .toast.success { border-left-color: var(--lime); }
+  .toast.warn    { border-left-color: var(--yellow); }
+  .toast.danger  { border-left-color: var(--magenta); }
+  .toast.info    { border-left-color: var(--cyan); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="toast success"><div class="t"><span class="dot" style="background:var(--lime);"></span>Done.</div><div class="m">Ship it.</div></div>
+    <div class="toast warn"><div class="t"><span class="dot" style="background:var(--yellow);"></span>Heads up</div><div class="m">Spend is up 22% today.</div></div>
+    <div class="toast danger"><div class="t"><span class="dot" style="background:var(--magenta);"></span>That render choked.</div><div class="m">Try again — tighten the prompt.</div></div>
+    <div class="toast info"><div class="t"><span class="dot" style="background:var(--cyan);"></span>New variant ready</div><div class="m">v4 just landed in your library.</div></div>
+  </div>
+</body>
+</html>

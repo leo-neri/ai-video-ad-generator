@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: var(--ink-surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 10px 12px 12px;
+    min-width: 124px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .swatch { height: 56px; border-radius: var(--r-sm); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+  .swatch span { font-family: var(--font-body); font-weight: 700; font-size: 14px; }
+  .name   { color: var(--fg-bone); font-family: var(--font-body); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+  .hex    { color: var(--fg-mist); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss); color:var(--fg-pure); border:1px solid var(--line);"><span>fg/pure</span></div><div class="name">fg/pure</div><div class="hex">#ffffff · reserved</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss); color:var(--fg-bone); border:1px solid var(--line);"><span>fg/bone</span></div><div class="name">fg/bone</div><div class="hex">#f4f1e6 · primary</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss); color:var(--fg-fog);  border:1px solid var(--line);"><span>fg/fog</span></div> <div class="name">fg/fog</div> <div class="hex">#c8c5b8 · secondary</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss); color:var(--fg-mist); border:1px solid var(--line);"><span>fg/mist</span></div><div class="name">fg/mist</div><div class="hex">#8a8a99 · tertiary</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss); color:var(--fg-stone);border:1px solid var(--line);"><span>fg/stone</span></div><div class="name">fg/stone</div><div class="hex">#545468 · disabled</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}Render · Hell Yeah{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <nav class="mb-8 text-sm text-[var(--fg-mist)]">
+    <a href="{{ url_for('projects.dashboard') }}" class="hover:text-[var(--fg-bone)]">Briefs</a>
+    <span class="mx-2">/</span>
+    <a href="{{ url_for('creative.create', project_id=project.id) }}" class="hover:text-[var(--fg-bone)]">{{ project.name }}</a>
+  </nav>
+
+  <h1 class="font-display text-4xl uppercase tracking-tight">Seu render</h1>
+  <p class="mt-2 text-sm text-[var(--fg-mist)]">{{ video_model_label }}</p>
+  <p class="mt-1 font-mono text-xs text-[var(--fg-mist)]">Job <span class="text-[var(--cyan)]">{{ job.id }}</span></p>
+
+  <div id="job-state-loading" class="mt-10 {% if job.status.value not in ['PENDING', 'PROCESSING'] %}hidden{% endif %}">
+    <div class="rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8">
+      <p id="job-status-text" class="text-lg font-medium text-[var(--fg-bone)]">Criando o roteiro…</p>
+      <div class="mt-6 h-2 w-full overflow-hidden rounded-[var(--r-pill)] bg-[var(--ink-surface-2)]">
+        <div id="job-progress-fill" class="h-full w-[4%] rounded-[var(--r-pill)] bg-[var(--magenta)] transition-[width] duration-300 ease-out"></div>
+      </div>
+      <p class="mt-4 text-sm text-[var(--fg-mist)]">Isso pode levar alguns minutos. Não feche a aba.</p>
+    </div>
+  </div>
+
+  <div id="job-state-done" class="mt-10 {% if job.status.value != 'DONE' %}hidden{% endif %}">
+    <div class="rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8">
+      <p class="text-[var(--lime)] font-semibold mb-4">Done. Ship it.</p>
+      <video id="job-video" controls playsinline class="w-full max-h-[70vh] rounded-[var(--r-md)] border border-[var(--line)] bg-black {% if not job.output_url %}hidden{% endif %}" {% if job.output_url %}src="{{ job.output_url }}"{% endif %}></video>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a id="job-download" href="{{ job.output_url or '#' }}" download class="inline-flex items-center justify-center rounded-[var(--r-md)] border border-[var(--line)] px-5 py-2.5 text-sm font-medium text-[var(--fg-bone)] hover:border-[var(--cyan)] hover:text-[var(--cyan)] {% if not job.output_url %}pointer-events-none opacity-40{% endif %}">Download</a>
+        <a href="{{ url_for('creative.create', project_id=project.id) }}" class="inline-flex items-center justify-center rounded-[var(--r-md)] bg-[var(--magenta)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-abyss)] hover:shadow-[var(--shadow-glow-magenta)]">Gerar outro</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="job-state-failed" class="mt-10 {% if job.status.value != 'FAILED' %}hidden{% endif %}">
+    <div class="rounded-[var(--r-lg)] border border-[var(--magenta)]/30 bg-[var(--ink-surface-1)] p-8">
+      <p class="font-semibold text-[var(--magenta)]">Esse render engasgou.</p>
+      <p id="job-error-text" class="mt-2 text-sm text-[var(--fg-fog)]">{{ job.error_message or 'Erro desconhecido.' }}</p>
+      <form method="post" action="{{ url_for('creative.retry_job', project_id=project.id, job_id=job.id) }}" class="mt-6">
+        {{ retry_form.hidden_tag() }}
+        {{ render_field(retry_form.submit) }}
+      </form>
+      <a href="{{ url_for('creative.create', project_id=project.id) }}" class="mt-4 inline-block text-sm text-[var(--cyan)] hover:text-[var(--fg-bone)]">Voltar ao prompt</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{# Config must run before poll.js — external scripts execute immediately in order. #}
+<script>
+  window.HELLYEAH_JOB = {
+    statusUrl: "{{ url_for('jobs.job_status', job_id=job.id) }}",
+    pollMs: 3000,
+    initialStatus: {{ job.status.value | tojson }},
+    outputUrl: {{ (job.output_url or '') | tojson }},
+    errorMessage: {{ (job.error_message or '') | tojson }},
+  };
+</script>
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+<script src="{{ url_for('static', filename='js/poll.js') }}"></script>
+{% endblock %}

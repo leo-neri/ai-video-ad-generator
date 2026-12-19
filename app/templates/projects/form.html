@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}{{ title }} · Hell Yeah{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="font-display text-4xl uppercase tracking-tight">{{ title }}</h1>
+  <p class="mt-2 text-[var(--fg-fog)]">Quanto mais contexto, mais o spot fecha.</p>
+
+  <form method="post" enctype="multipart/form-data" class="mt-10 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8" novalidate>
+    {{ form.hidden_tag() }}
+    {{ render_field(form.name) }}
+    {{ render_field(form.description) }}
+    {{ render_field(form.brand_book) }}
+    <div class="mb-5">
+      <label class="block text-sm font-medium text-[var(--fg-fog)] mb-2">Logo</label>
+      {{ form.logo(class="block w-full text-sm text-[var(--fg-mist)] file:mr-4 file:rounded-[var(--r-md)] file:border-0 file:bg-[var(--ink-surface-2)] file:px-4 file:py-2 file:font-medium file:text-[var(--fg-bone)] hover:file:bg-[var(--ink-surface-3)]") }}
+      {% if project and project.logo_path %}
+        <p class="mt-2 text-xs text-[var(--fg-mist)]">Logo atual:</p>
+        <img src="{{ url_for('static', filename=project.logo_path) }}" alt="Logo" class="mt-2 h-16 w-auto rounded-[var(--r-md)] border border-[var(--line)]"/>
+      {% endif %}
+      {% if form.logo.errors %}
+        <ul class="mt-2 text-sm text-[var(--magenta)] list-none p-0">
+          {% for err in form.logo.errors %}<li>{{ err }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {{ render_field(form.submit) }}
+  </form>
+</div>
+{% endblock %}

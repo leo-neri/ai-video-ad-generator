@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 18px 24px; }
+  .v { display:flex; gap: 18px; align-items: center; }
+  .quote { font-family: var(--font-display); font-size: 32px; line-height: 1; letter-spacing: -1px; color: var(--fg-bone); }
+  .em-magenta { color: var(--magenta); }
+  .em-lime { color: var(--lime); }
+  .em-yellow { color: var(--yellow); }
+  .sample { background: var(--ink-surface-1); border: 1px solid var(--line); padding: 10px 14px; border-radius: var(--r-md); margin: 8px 0; }
+  .sample .lbl { font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .sample .copy { font-family: var(--font-body); font-size: 14px; color: var(--fg-bone); }
+</style>
+</head>
+<body>
+  <div class="quote">Make the ad. <span class="em-lime">Take the money.</span></div>
+  <div class="sample"><div class="lbl">Empty state</div><div class="copy">Nothing to look at. Type a prompt and let's print.</div></div>
+  <div class="sample"><div class="lbl">Error</div><div class="copy">That render choked. Try again — and tighten the prompt.</div></div>
+  <div class="sample"><div class="lbl">CTA</div><div class="copy">Render your first ad <span style="color:var(--magenta)">→</span></div></div>
+</body>
+</html>

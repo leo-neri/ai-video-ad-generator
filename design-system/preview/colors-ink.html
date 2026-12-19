@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: var(--ink-surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 10px 12px 12px;
+    min-width: 96px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-mist);
+    letter-spacing: 0.02em;
+  }
+  .swatch { height: 56px; border-radius: var(--r-sm); margin-bottom: 8px; }
+  .name   { color: var(--fg-bone); font-family: var(--font-body); font-weight: 600; font-size: 12px; letter-spacing: 0; margin-bottom: 2px; }
+  .hex    { color: var(--fg-mist); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip"><div class="swatch" style="background:var(--ink-abyss);     border:1px solid var(--line);"></div><div class="name">ink/abyss</div><div class="hex">#04060f</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-marine);    border:1px solid var(--line);"></div><div class="name">ink/marine</div><div class="hex">#0a1124</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-surface-1); border:1px solid var(--line);"></div><div class="name">ink/surface‑1</div><div class="hex">#0f1830</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-surface-2); border:1px solid var(--line);"></div><div class="name">ink/surface‑2</div><div class="hex">#15203d</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-surface-3); border:1px solid var(--line);"></div><div class="name">ink/surface‑3</div><div class="hex">#1a2342</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--ink-tide);      border:1px solid var(--line);"></div><div class="name">ink/tide</div><div class="hex">#232e57</div></div>
+</div>
+</body>
+</html>

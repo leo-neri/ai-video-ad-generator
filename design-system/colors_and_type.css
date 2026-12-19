@@ -1,0 +1,194 @@
+/* ─────────────────────────────────────────────────────────────
+   HELL YEAH — Colors + Type tokens
+   Marine‑black canvas. Full‑spectrum accents. Heavy type.
+   ───────────────────────────────────────────────────────────── */
+
+/* Fonts (Google Fonts substitutes — see README "Type substitution note") */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* ── Ink (the marine‑black base) ─────────────────────────── */
+  --ink-abyss:       #04060f;   /* page background */
+  --ink-marine:      #0a1124;   /* primary surface */
+  --ink-surface-1:   #0f1830;   /* card / panel */
+  --ink-surface-2:   #15203d;   /* raised panel */
+  --ink-surface-3:   #1a2342;   /* hovered / selected */
+  --ink-tide:        #232e57;   /* highest surface, dividers on dark */
+  --line:            #1a2342;   /* hairline dividers */
+  --line-soft:       #11192f;
+  --neon-rule:       #ff2e88;   /* the one neon hairline */
+
+  /* ── Foreground (bone whites, never pure) ────────────────── */
+  --fg-bone:         #f4f1e6;   /* primary text */
+  --fg-fog:          #c8c5b8;   /* secondary text */
+  --fg-mist:         #8a8a99;   /* tertiary / metadata */
+  --fg-stone:        #545468;   /* disabled / placeholder */
+  --fg-pure:         #ffffff;   /* reserved: wordmark + key numbers */
+
+  /* ── The rainbow (tutti‑frutti accents) ──────────────────── */
+  --magenta:         #ff2e88;   /* primary accent / hot signal */
+  --magenta-dim:     #c41868;
+  --orange:          #ff6a13;   /* secondary CTAs, "live" */
+  --orange-dim:      #c14e08;
+  --yellow:          #f9e000;   /* warning, highlight, money */
+  --yellow-dim:      #c1ae00;
+  --lime:            #b8ff2e;   /* success, render‑complete */
+  --lime-dim:        #7fbe14;
+  --cyan:            #00e0ff;   /* info, links */
+  --cyan-dim:        #008faa;
+  --blue:            #2b6cff;   /* "deep" accent, charts */
+  --blue-dim:        #1a45b0;
+  --violet:          #b833ff;   /* premium, "Cartel" tier */
+  --violet-dim:      #7a1bb0;
+
+  /* ── Semantic mapping ────────────────────────────────────── */
+  --c-fg:            var(--fg-bone);
+  --c-fg-2:          var(--fg-fog);
+  --c-fg-3:          var(--fg-mist);
+  --c-bg:            var(--ink-abyss);
+  --c-surface:       var(--ink-marine);
+  --c-surface-2:     var(--ink-surface-1);
+  --c-surface-3:     var(--ink-surface-2);
+  --c-border:        var(--line);
+  --c-accent:        var(--magenta);
+  --c-success:       var(--lime);
+  --c-warn:          var(--yellow);
+  --c-danger:        var(--magenta);
+  --c-info:          var(--cyan);
+
+  /* ── Type families ───────────────────────────────────────── */
+  --font-display:    'Anton', 'Arial Narrow', 'Impact', sans-serif;
+  --font-body:       'Space Grotesk', ui-sans-serif, system-ui, -apple-system,
+                     'Segoe UI', Roboto, sans-serif;
+  --font-mono:       'JetBrains Mono', ui-monospace, SFMono-Regular,
+                     'SF Mono', Menlo, Consolas, monospace;
+
+  /* ── Type scale ──────────────────────────────────────────── */
+  --t-display-xl:    clamp(72px, 11vw, 168px);   /* hero killers */
+  --t-display-lg:    clamp(56px, 8vw, 120px);
+  --t-display-md:    clamp(40px, 5vw, 72px);
+  --t-display-sm:    32px;
+  --t-h1:            48px;
+  --t-h2:            32px;
+  --t-h3:            24px;
+  --t-h4:            18px;
+  --t-body-lg:       18px;
+  --t-body:          15px;
+  --t-body-sm:       13px;
+  --t-caption:       12px;
+  --t-micro:         11px;
+
+  /* ── Spacing scale (operator‑dense; tight) ──────────────── */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  24px;
+  --sp-6:  32px;
+  --sp-7:  48px;
+  --sp-8:  64px;
+  --sp-9:  96px;
+  --sp-10: 128px;
+
+  /* ── Radii ───────────────────────────────────────────────── */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   14px;
+  --r-xl:   20px;
+  --r-pill: 999px;
+
+  /* ── Shadows (used sparingly) ────────────────────────────── */
+  --shadow-glow-magenta: 0 0 0 1px var(--magenta), 0 0 28px -6px var(--magenta);
+  --shadow-glow-lime:    0 0 0 1px var(--lime),    0 0 28px -6px var(--lime);
+  --shadow-glow-cyan:    0 0 0 1px var(--cyan),    0 0 28px -6px var(--cyan);
+  --shadow-press:        inset 0 2px 0 rgba(0,0,0,0.4);
+  --shadow-modal:        0 24px 80px -16px rgba(0,0,0,0.8),
+                         0 0 0 1px var(--line);
+
+  /* ── Motion ──────────────────────────────────────────────── */
+  --ease:         cubic-bezier(0.2, 0.9, 0.15, 1);
+  --dur-micro:    120ms;
+  --dur-panel:    240ms;
+  --dur-page:     480ms;
+}
+
+/* ── Base reset + body typography ──────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-feature-settings: 'ss01', 'ss02', 'cv01';
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Semantic type tags ────────────────────────────────────── */
+.t-display-xl,
+.t-display-lg,
+.t-display-md,
+.t-display-sm,
+h1, h2, h3, h4,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  color: var(--fg-bone);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.t-display-xl { font-size: var(--t-display-xl); }
+.t-display-lg { font-size: var(--t-display-lg); }
+.t-display-md { font-size: var(--t-display-md); }
+.t-display-sm { font-size: var(--t-display-sm); }
+
+h1 { font-size: var(--t-h1); line-height: 1.0; }
+h2 { font-size: var(--t-h2); line-height: 1.05; }
+h3 { font-size: var(--t-h3); line-height: 1.15; font-family: var(--font-body); font-weight: 600; letter-spacing: -0.01em; }
+h4 { font-size: var(--t-h4); line-height: 1.25; font-family: var(--font-body); font-weight: 600; letter-spacing: -0.005em; }
+
+p { margin: 0 0 var(--sp-3); color: var(--fg-fog); text-wrap: pretty; }
+p.lede { font-size: var(--t-body-lg); color: var(--fg-bone); }
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: var(--fg-bone); }
+
+strong, b { color: var(--fg-bone); font-weight: 600; }
+em, i { font-style: italic; color: var(--fg-bone); }
+
+small, .t-caption { font-size: var(--t-caption); color: var(--fg-mist); letter-spacing: 0.02em; }
+.t-micro { font-size: var(--t-micro); color: var(--fg-mist); letter-spacing: 0.04em; text-transform: uppercase; }
+
+code, kbd, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--fg-bone);
+}
+code { background: var(--ink-surface-1); padding: 2px 6px; border-radius: var(--r-xs); border: 1px solid var(--line); }
+pre code { background: transparent; border: 0; padding: 0; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--sp-6) 0; }
+
+/* ── Utility: the "tutti‑frutti" spectrum bar ──────────────── */
+.spectrum-bar {
+  height: 4px;
+  background: linear-gradient(90deg,
+    var(--magenta) 0%, var(--orange) 16%, var(--yellow) 33%,
+    var(--lime) 50%, var(--cyan) 66%, var(--blue) 83%, var(--violet) 100%);
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection { background: var(--magenta); color: var(--ink-abyss); }
+
+/* ── Scrollbar (dark) ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ink-abyss); }
+::-webkit-scrollbar-thumb { background: var(--ink-surface-2); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-tide); }

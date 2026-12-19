@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .btn {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    padding: 10px 16px;
+    border-radius: var(--r-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--dur-micro) var(--ease);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary  { background: var(--magenta); color: #04060f; }
+  .btn-primary:hover  { box-shadow: var(--shadow-glow-magenta); }
+  .btn-success  { background: var(--lime);    color: #04060f; }
+  .btn-success:hover  { box-shadow: var(--shadow-glow-lime); }
+  .btn-secondary{ background: transparent;    color: var(--fg-bone); border-color: var(--line); }
+  .btn-secondary:hover{ border-color: var(--fg-bone); }
+  .btn-ghost    { background: transparent;    color: var(--fg-fog); }
+  .btn-ghost:hover    { color: var(--fg-bone); }
+  .btn-danger   { background: var(--magenta-dim); color: var(--fg-bone); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .arrow { width: 14px; height: 14px; }
+  .label { font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+  <div class="label">Buttons</div>
+  <div class="row">
+    <button class="btn btn-primary">Render ad <span class="arrow">→</span></button>
+    <button class="btn btn-success">Ship it</button>
+    <button class="btn btn-secondary">See it work</button>
+    <button class="btn btn-ghost">Cancel</button>
+    <button class="btn btn-danger">Delete render</button>
+  </div>
+</body>
+</html>

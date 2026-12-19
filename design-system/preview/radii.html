@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 14px; align-items: center; }
+  .stack { display:flex; flex-direction: column; align-items:center; gap: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.04em; text-transform: uppercase; }
+  .b { width: 80px; height: 64px; background: var(--ink-surface-2); border: 1px solid var(--line); }
+  .px { color: var(--fg-bone); font-size: 11px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="stack"><div class="b" style="border-radius: var(--r-xs);"></div>  <span>xs</span><span class="px">4</span></div>
+    <div class="stack"><div class="b" style="border-radius: var(--r-sm);"></div>  <span>sm</span><span class="px">6</span></div>
+    <div class="stack"><div class="b" style="border-radius: var(--r-md);"></div>  <span>md</span><span class="px">10</span></div>
+    <div class="stack"><div class="b" style="border-radius: var(--r-lg);"></div>  <span>lg</span><span class="px">14</span></div>
+    <div class="stack"><div class="b" style="border-radius: var(--r-xl);"></div>  <span>xl</span><span class="px">20</span></div>
+    <div class="stack"><div class="b" style="border-radius: var(--r-pill); width: 96px;"></div><span>pill</span><span class="px">999</span></div>
+  </div>
+</body>
+</html>

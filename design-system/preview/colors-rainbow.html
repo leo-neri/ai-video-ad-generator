@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: var(--ink-surface-1);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 10px 12px 12px;
+    min-width: 96px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .swatch { height: 56px; border-radius: var(--r-sm); margin-bottom: 8px; }
+  .name   { color: var(--fg-bone); font-family: var(--font-body); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+  .hex    { color: var(--fg-mist); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip"><div class="swatch" style="background:var(--magenta);"></div><div class="name">magenta</div><div class="hex">#ff2e88</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--orange);"></div> <div class="name">orange</div> <div class="hex">#ff6a13</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--yellow);"></div> <div class="name">yellow</div> <div class="hex">#f9e000</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--lime);"></div>   <div class="name">lime</div>   <div class="hex">#b8ff2e</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--cyan);"></div>   <div class="name">cyan</div>   <div class="hex">#00e0ff</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--blue);"></div>   <div class="name">blue</div>   <div class="hex">#2b6cff</div></div>
+  <div class="chip"><div class="swatch" style="background:var(--violet);"></div> <div class="name">violet</div> <div class="hex">#b833ff</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 0; }
+  .stage { aspect-ratio: 21/9; background: var(--ink-marine); position: relative; overflow: hidden; }
+  .spot-a { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 28% 22%, rgba(255,46,136,0.32), transparent 60%); }
+  .spot-b { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 60% at 78% 70%, rgba(0,224,255,0.22), transparent 60%); }
+  .grain  { position: absolute; inset: 0; background-image: url('../assets/grain.svg'); background-size: 240px; opacity: 0.35; mix-blend-mode: overlay; pointer-events: none; }
+  .copy   { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 36px; }
+  .kicker { font-family: var(--font-mono); font-size: 11px; color: var(--lime); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 12px; }
+  .head   { font-family: var(--font-display); font-size: 72px; letter-spacing: -2px; line-height: 0.9; color: var(--fg-bone); }
+  .head em { font-style: normal; color: var(--yellow); }
+  .rule   { position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+            background: linear-gradient(90deg, var(--magenta), var(--orange), var(--yellow), var(--lime), var(--cyan), var(--blue), var(--violet)); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="spot-a"></div>
+    <div class="spot-b"></div>
+    <div class="grain"></div>
+    <div class="copy">
+      <div class="kicker">Background system · marine + spotlight + grain</div>
+      <div class="head">MAKE THE AD. <em>TAKE THE MONEY.</em></div>
+    </div>
+    <div class="rule"></div>
+  </div>
+</body>
+</html>

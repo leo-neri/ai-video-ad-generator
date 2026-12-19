@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  
+  <defs>
+    <radialGradient id="hero-spot" cx="30%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#ff2e88" stop-opacity="0.35"></stop>
+      <stop offset="60%" stop-color="#04060f" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="vbottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04060f" stop-opacity="0"></stop>
+      <stop offset="100%" stop-color="#04060f" stop-opacity="0.9"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#0a1124"></rect>
+  <rect width="800" height="1000" fill="url(#hero-spot)"></rect>
+
+  
+  <path d="M0 720 L0 600 L80 600 L80 540 L160 540 L160 580 L220 580 L220 480 L300 480 L300 540 L380 540 L380 460 L460 460 L460 520 L540 520 L540 440 L640 440 L640 500 L720 500 L720 560 L800 560 L800 720 Z" fill="#04060f"></path>
+
+  
+  <text x="60" y="380" font-family="Anton, Impact, sans-serif" font-size="220" fill="#f9e000" letter-spacing="-6">4×</text>
+  <text x="60" y="440" font-family="JetBrains Mono, monospace" font-size="20" fill="#f4f1e6" letter-spacing="4">ROAS IN 7 DAYS</text>
+
+  <rect x="0" y="800" width="800" height="200" fill="url(#vbottom)"></rect>
+  <text x="60" y="900" font-family="Anton, Impact, sans-serif" font-size="64" fill="#f4f1e6" letter-spacing="-1">MAKE THE AD.</text>
+  <text x="60" y="960" font-family="Anton, Impact, sans-serif" font-size="64" fill="#b8ff2e" letter-spacing="-1">TAKE THE MONEY.</text>
+</svg>

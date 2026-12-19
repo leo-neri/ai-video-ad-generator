@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 16px 24px; }
+  .row { display: grid; grid-template-columns: 80px 1fr; gap: 8px 16px; align-items: baseline; }
+  .row > .label { font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.06em; text-transform: uppercase; }
+  .row > .sample { color: var(--fg-bone); }
+  .s-xl   { font-family: var(--font-display); font-size: 64px; letter-spacing: -1.5px; line-height: 1; }
+  .s-lg   { font-family: var(--font-display); font-size: 48px; letter-spacing: -1px;   line-height: 1; }
+  .s-md   { font-family: var(--font-display); font-size: 32px; letter-spacing: -0.5px; line-height: 1; }
+  .s-h3   { font-family: var(--font-body); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+  .s-body { font-family: var(--font-body); font-size: 15px; color: var(--fg-fog); }
+  .s-cap  { font-family: var(--font-mono); font-size: 11px; color: var(--fg-mist); letter-spacing: 0.04em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="label">display·xl</div><div class="sample s-xl">PRINT MONEY</div>
+    <div class="label">display·lg</div><div class="sample s-lg">Make the ad</div>
+    <div class="label">display·md</div><div class="sample s-md">Ship the cut</div>
+    <div class="label">h3 600</div>   <div class="sample s-h3">Section heading</div>
+    <div class="label">body 15</div>  <div class="sample s-body">Hell Yeah turns a prompt into a finished ad in ninety seconds.</div>
+    <div class="label">caption</div>  <div class="sample s-cap">REC · 00:00:09 · 9:16 · 1080P</div>
+  </div>
+</body>
+</html>

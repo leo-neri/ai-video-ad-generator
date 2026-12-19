@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}Entrar · Hell Yeah{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-md">
+  <h1 class="font-display text-4xl uppercase tracking-tight text-[var(--fg-bone)] mb-2">Faça login</h1>
+  <p class="text-[var(--fg-fog)] mb-8">Imprima dinheiro. Sem desculpas.</p>
+  <div class="rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8">
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.email) }}
+      {{ render_field(form.password) }}
+      {{ render_field(form.remember_me) }}
+      {{ render_field(form.submit) }}
+    </form>
+    <p class="mt-6 text-sm text-[var(--fg-mist)]">
+      Sem conta? <a href="{{ url_for('auth.register') }}" class="text-[var(--cyan)] hover:text-[var(--fg-bone)]">Crie uma</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

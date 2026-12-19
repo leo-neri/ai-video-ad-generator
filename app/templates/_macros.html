@@ -1,0 +1,40 @@
+{# Reusable form fragments — UI copy in Portuguese. #}
+
+{% macro render_field(field, extra_class='') %}
+  <div class="mb-5">
+    {% if field.type != 'BooleanField' %}
+      {{ field.label(class="block text-sm font-medium text-[var(--fg-fog)] mb-2") }}
+    {% endif %}
+    {% if field.type == 'TextAreaField' %}
+      {{ field(class="w-full rounded-[var(--r-md)] border border-[var(--line)] bg-[var(--ink-surface-1)] px-3 py-2 text-[var(--fg-bone)] placeholder:text-[var(--fg-stone)] focus:border-[var(--magenta)] focus:outline-none focus:ring-1 focus:ring-[var(--magenta)] " + extra_class) }}
+    {% elif field.type == 'BooleanField' %}
+      <label class="inline-flex items-center gap-2 cursor-pointer text-[var(--fg-fog)] text-sm">
+        {{ field(class="rounded border-[var(--line)] bg-[var(--ink-surface-1)] text-[var(--magenta)]") }}
+        <span>{{ field.label.text }}</span>
+      </label>
+    {% elif field.type == 'SubmitField' %}
+      {{ field(class="inline-flex w-full cursor-pointer items-center justify-center rounded-[var(--r-md)] bg-[var(--magenta)] px-5 py-2.5 font-semibold text-[var(--ink-abyss)] transition hover:shadow-[var(--shadow-glow-magenta)] active:brightness-[0.92] sm:w-auto " + extra_class) }}
+    {% elif field.type == 'SelectField' %}
+      {{ field(class="w-full rounded-[var(--r-md)] border border-[var(--line)] bg-[var(--ink-surface-1)] px-3 py-2.5 text-[var(--fg-bone)] focus:border-[var(--magenta)] focus:outline-none focus:ring-1 focus:ring-[var(--magenta)] " + extra_class) }}
+    {% else %}
+      {{ field(class="w-full rounded-[var(--r-md)] border border-[var(--line)] bg-[var(--ink-surface-1)] px-3 py-2 text-[var(--fg-bone)] placeholder:text-[var(--fg-stone)] focus:border-[var(--magenta)] focus:outline-none focus:ring-1 focus:ring-[var(--magenta)] " + extra_class) }}
+    {% endif %}
+    {% if field.errors %}
+      <ul class="mt-2 text-sm text-[var(--magenta)] list-none p-0">
+        {% for err in field.errors %}<li>{{ err }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% macro primary_button(text, extra_class='') %}
+  <button type="submit" class="inline-flex items-center justify-center rounded-[var(--r-md)] bg-[var(--magenta)] px-5 py-2.5 font-semibold text-[var(--ink-abyss)] transition hover:shadow-[var(--shadow-glow-magenta)] active:brightness-[0.92] {{ extra_class }}">
+    {{ text }}
+  </button>
+{% endmacro %}
+
+{% macro card() %}
+  <div class="rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8 shadow-[var(--shadow-modal)]">
+    {{ caller() }}
+  </div>
+{% endmacro %}

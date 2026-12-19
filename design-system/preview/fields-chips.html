@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .field { background: var(--ink-surface-1); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; transition: border-color var(--dur-micro) var(--ease); margin-bottom: 10px; }
+  .field:focus-within { border-color: var(--magenta); }
+  .field .lbl { font-family: var(--font-mono); font-size: 10px; color: var(--fg-mist); letter-spacing: 0.06em; text-transform: uppercase; }
+  .field input, .field textarea { background: transparent; border: 0; outline: 0; color: var(--fg-bone); font-family: var(--font-body); font-size: 15px; resize: none; width: 100%; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--fg-stone); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: var(--ink-surface-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 5px 11px; font-family: var(--font-body); font-size: 12px; font-weight: 500; color: var(--fg-fog); cursor: pointer; }
+  .chip.on { background: var(--magenta); color: #04060f; border-color: var(--magenta); }
+  .chip:hover { border-color: var(--fg-bone); }
+</style>
+</head>
+<body>
+  <div class="field">
+    <div class="lbl">Brief</div>
+    <textarea rows="2" placeholder="Type the prompt. Be specific.">A 9:16 spot for a B2B CRM, neon noir, voiceover slick and smug, 12s.</textarea>
+  </div>
+  <div class="row">
+    <span class="chip on">9:16</span>
+    <span class="chip">1:1</span>
+    <span class="chip">16:9</span>
+    <span class="chip">12s</span>
+    <span class="chip">30s</span>
+    <span class="chip">+ Caption pack</span>
+  </div>
+</body>
+</html>

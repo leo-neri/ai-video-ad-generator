@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  body { padding: 20px 24px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--r-pill); border: 1px solid; }
+  .b-live    { color: #04060f; background: var(--lime);    border-color: var(--lime); }
+  .b-render  { color: var(--yellow); background: rgba(249,224,0,0.08); border-color: var(--yellow-dim); }
+  .b-fail    { color: var(--magenta); background: rgba(255,46,136,0.08); border-color: var(--magenta-dim); }
+  .b-draft   { color: var(--fg-fog); background: var(--ink-surface-2); border-color: var(--line); }
+  .b-premium { color: #04060f; background: var(--violet); border-color: var(--violet); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .b-live .dot { background: #04060f; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .b-render .dot { animation: pulse 1s var(--ease) infinite; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <span class="badge b-live"><span class="dot"></span>Live</span>
+    <span class="badge b-render"><span class="dot"></span>Rendering</span>
+    <span class="badge b-fail"><span class="dot"></span>Choked</span>
+    <span class="badge b-draft">Draft</span>
+    <span class="badge b-premium">Cartel</span>
+    <span class="badge" style="color:var(--cyan); background:rgba(0,224,255,0.06); border-color: var(--cyan-dim);">v3</span>
+  </div>
+</body>
+</html>

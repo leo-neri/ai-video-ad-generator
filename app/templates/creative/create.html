@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}Novo render · {{ project.name }} · Hell Yeah{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-3xl">
+  <nav class="mb-8 text-sm text-[var(--fg-mist)]">
+    <a href="{{ url_for('projects.dashboard') }}" class="hover:text-[var(--fg-bone)]">Briefs</a>
+    <span class="mx-2">/</span>
+    <span class="text-[var(--fg-fog)]">{{ project.name }}</span>
+  </nav>
+
+  <h1 class="font-display text-4xl uppercase tracking-tight">Novo render</h1>
+  <p class="mt-2 text-[var(--fg-fog)]">Texto na frente. Vídeo na saída.</p>
+
+  <div class="mt-8 flex flex-wrap gap-3">
+    <button type="button" class="rounded-[var(--r-pill)] border border-[var(--magenta)] bg-[var(--magenta)]/10 px-4 py-2 text-sm font-semibold text-[var(--magenta)]">Vídeo</button>
+    <button type="button" disabled title="Em breve" class="cursor-not-allowed rounded-[var(--r-pill)] border border-[var(--line)] px-4 py-2 text-sm text-[var(--fg-stone)]" aria-disabled="true">Imagem</button>
+  </div>
+
+  <form method="post" class="mt-10 rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--ink-surface-1)] p-8" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.media_type() }}
+    {{ render_field(form.provider) }}
+    {{ render_field(form.prompt) }}
+    <div class="mb-6">
+      <label class="block text-sm font-medium text-[var(--fg-stone)] mb-2">Referência (imagem ou vídeo)</label>
+      <input type="file" disabled title="Em breve" class="block w-full cursor-not-allowed rounded-[var(--r-md)] border border-[var(--line)] bg-[var(--ink-surface-2)] px-3 py-2 text-sm text-[var(--fg-stone)]"/>
+      <p class="mt-1 text-xs text-[var(--fg-stone)]">Campo reservado — em breve você cola referência aqui.</p>
+    </div>
+    {{ render_field(form.submit) }}
+  </form>
+</div>
+{% endblock %}
